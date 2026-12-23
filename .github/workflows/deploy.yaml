@@ -5,7 +5,8 @@ on:
     branches: [ main ] # Trigger on push to 'main' in the source repo
 
 jobs:
-  build-and-deploy:
+
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -32,5 +33,15 @@ jobs:
         with:
           path: 'public'
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deply new pages
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 #v5.0.1
