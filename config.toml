@@ -1,6 +1,6 @@
-baseURL = "http://example.org/"
+baseURL = "https://mike239x.github.io/"
 locale = "en-us"
-title = "My New Hugo Site"
+title = "Mike239x Blog"
 theme = "terminal"
 [params]
   fullWidthTheme = false
